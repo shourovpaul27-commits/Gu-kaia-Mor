@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just One Moment</title>
+
+<!-- ✅ PRELOAD IMAGES (fix slow loading) -->
+<link rel="preload" as="image" href="lock.jpg">
+<link rel="preload" as="image" href="her.jpg">
+
+<style>
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: black;
+  color: white;
+}
+
+/* LOCK SCREEN */
+#lockScreen {
+  height: 100vh;
+  background: url("lock.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: opacity 1s ease;
+}
+
+#lockScreen input {
+  width: 90%;
+  max-width: 300px;
+  padding: 15px;
+  border-radius: 20px;
+  border: 2px solid pink;
+  text-align: center;
+  font-size: 18px;
+}
+
+#lockScreen button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+}
+
+/* ✅ SURPRISE SCREEN (NOW CLEAR & FIXED) */
+#surpriseScreen {
+  display: none;
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url("her.jpg") center/cover no-repeat;
+  padding: 20px;
+}
+
+/* MESSAGE BOX */
+#message {
+  max-width: 700px;
+  margin: auto;
+  margin-top: 10vh;
+  padding: 20px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 20px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #ffd6e8;
+}
+
+#title {
+  text-align: center;
+  font-size: 32px;
+}
+
+/* HEART ANIMATION */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  animation: float 5s linear forwards;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔒 LOCK SCREEN -->
+<div id="lockScreen">
+  <h2>✨ A Little Surprise ✨</h2>
+  <input type="password" id="codeInput" placeholder="Enter code">
+  <button onclick="unlock()">Open 💖</button>
+</div>
+
+<!-- 💖 SURPRISE SCREEN (NOW FIXED & VISIBLE) -->
+<div id="surpriseScreen">
+  <div id="message">
+    <h1 id="title">Hey There 👋😊</h1>
+    <div id="text"></div>
+  </div>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const correctCode = "special one";
+
+const romanticMessage = `You probably didn’t expect me to be here, but here I am.
+Thank you for everything over the past three years.
+You are truly special, and I will always remember you 💖
+Take care ❤️`;
+
+function typeText(text) {
+  const box = document.getElementById("text");
+  box.innerHTML = "";
+  let i = 0;
+
+  function typing() {
+    box.innerHTML += text.charAt(i);
+    i++;
+    if (i < text.length) setTimeout(typing, 40);
+  }
+  typing();
+}
+
+function unlock() {
+  const input = document.getElementById("codeInput").value.trim();
+
+  if (input === correctCode) {
+
+    document.getElementById("lockScreen").style.opacity = "0";
+
+    setTimeout(() => {
+      document.getElementById("lockScreen").style.display = "none";
+
+      // ✅ SHOW SURPRISE SCREEN PROPERLY
+      const screen = document.getElementById("surpriseScreen");
+      screen.style.display = "block";
+
+      // smooth fade-in
+      setTimeout(() => {
+        screen.style.opacity = "1";
+      }, 50);
+
+      // music
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.3;
+      music.play().catch(()=>{});
+
+      typeText(romanticMessage);
+    }, 800);
+
+  } else {
+    alert("Wrong code ❌");
+  }
+}
+</script>
+
+</body>
+</html>
